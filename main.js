@@ -13,7 +13,28 @@ if('IntersectionObserver'in window){
  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){if(!pref.matches)entry.target.classList.add('reveal-active');reveal.unobserve(entry.target);}}),{threshold:.08});
  document.querySelectorAll('.section-title,.project-card,.skill-category,.timeline-item,.cert-card,.focus-panel').forEach(el=>reveal.observe(el));
 }
-const progress=document.querySelector('.scroll-progress');let scheduled=false;function scrollProgress(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const limit=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.min(1,limit>0?scrollY/limit:0)+')';scheduled=false;});}addEventListener('scroll',scrollProgress,{passive:true});addEventListener('resize',scrollProgress);scrollProgress();
+const progress=document.querySelector('.scroll-progress'),hero=document.querySelector('.hero'),heroGrid=document.querySelector('.hero-grid');
+let scheduled=false;
+function scrollProgress(){
+ if(scheduled)return;scheduled=true;
+ requestAnimationFrame(()=>{
+  const y=Math.max(0,scrollY),height=innerHeight,limit=root.scrollHeight-height;
+  progress.style.transform='scaleX('+Math.min(1,limit>0?y/limit:0)+')';
+  if(hero&&heroGrid){
+   const heroTop=hero.getBoundingClientRect().top+y;
+   // On a narrow screen, wait until the entire stacked portrait can be seen.
+   const start=Math.max(heroTop,heroTop+heroGrid.offsetTop+heroGrid.offsetHeight-height*.88);
+   const span=Math.max(180,Math.min(height*.68,heroGrid.offsetHeight*.82));
+   const t=pref.matches?0:Math.max(0,Math.min(1,(y-start)/span));
+   const eased=t*t*(3-2*t);
+   hero.style.setProperty('--hero-opacity',String(1-eased));
+   hero.style.setProperty('--hero-lift',(-32*eased)+'px');
+   hero.style.setProperty('--hero-blur',(3.5*eased)+'px');
+  }
+  scheduled=false;
+ });
+}
+addEventListener('scroll',scrollProgress,{passive:true});addEventListener('resize',scrollProgress);pref.addEventListener('change',scrollProgress);scrollProgress();
 const art=document.querySelector('.hero-art');art.addEventListener('pointermove',e=>{if(pref.matches||e.pointerType==='touch')return;const r=art.getBoundingClientRect();art.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*12+'px');art.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*12+'px');});art.addEventListener('pointerleave',()=>{art.style.setProperty('--mx','0px');art.style.setProperty('--my','0px');});
 const cards=[...document.querySelectorAll('.project-card')],filters=[...document.querySelectorAll('[data-filter]')];filters.forEach(button=>button.addEventListener('click',()=>{const category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;cards.forEach(card=>{card.hidden=category!=='all'&&!card.dataset.category.split(' ').includes(category);if(!card.hidden)count++;});document.getElementById('projectCount').textContent=count+' project'+(count===1?'':'s');}));
 const perspectives={security:['ASSESS → UNDERSTAND → HARDEN','Security through evidence.','Investigating vulnerabilities, analyzing telemetry and designing controls that are grounded in real findings.'],systems:['DESIGN → ISOLATE → OPERATE','Systems with stronger foundations.','Working with Linux, cloud infrastructure, segmentation and automation to build reliable, observable environments.'],software:['MODEL → BUILD → VERIFY','Software built with intention.','Bringing ideas into working applications through thoughtful engineering, secure APIs and testing.']};const focusButtons=[...document.querySelectorAll('[data-focus]')],focusContent=document.querySelector('.focus-content');focusButtons.forEach(button=>button.addEventListener('click',()=>{focusButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const [k,h,p]=perspectives[button.dataset.focus];focusContent.querySelector('.focus-kicker').textContent=k;focusContent.querySelector('h4').textContent=h;focusContent.querySelector('p').textContent=p;}));

@@ -25,10 +25,10 @@ body{background:radial-gradient(ellipse at 85% 0%,rgba(131,85,59,.12),transparen
 .hero{isolation:isolate}.hero-grid{grid-template-columns:1.06fr .94fr}.hero-art{padding:0;isolation:isolate;background:radial-gradient(ellipse at 52% 44%,#62412b24 0%,transparent 68%);align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .hero-art:before{inset:7%;opacity:.28;mask-image:radial-gradient(ellipse,#000,transparent 69%)}
 .portrait-frame{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:600px;aspect-ratio:1/1;margin:0 auto;border-radius:16px;transform:translate(var(--mx,0px),var(--my,0px));transition:transform .3s ease-out;background:radial-gradient(ellipse at 62% 44%,#39291e50,transparent 66%)}
-.portrait-background{position:absolute;inset:0;background:url('/portrait.jpg') 50% 55%/cover no-repeat;filter:grayscale(1) brightness(.13) blur(13px);opacity:.55;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 72%)}
-.portrait-rim{position:absolute;inset:0;filter:drop-shadow(4px -1px 3px #c78d526b) drop-shadow(8px 0 17px #8f54362a)}
-.portrait-image{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(1.20) brightness(.87);clip-path:polygon(26.25% 100.00%,26.25% 96.35%,27.08% 90.70%,28.07% 83.39%,28.74% 75.42%,29.57% 69.77%,30.56% 66.45%,32.23% 63.79%,34.22% 61.96%,38.04% 59.97%,41.53% 58.47%,45.51% 56.48%,46.84% 54.98%,46.68% 53.16%,45.35% 51.50%,44.52% 50.17%,44.02% 48.17%,43.36% 46.01%,42.36% 44.35%,42.03% 42.19%,41.20% 40.03%,40.86% 37.21%,41.20% 34.39%,42.36% 32.39%,43.85% 30.40%,46.18% 29.24%,48.50% 28.24%,51.16% 27.74%,55.15% 27.74%,58.14% 28.41%,60.63% 29.40%,62.96% 30.73%,64.95% 32.72%,65.45% 34.05%,65.28% 36.88%,64.29% 39.04%,63.62% 41.20%,62.79% 44.19%,61.79% 46.84%,61.30% 49.50%,60.96% 51.50%,61.96% 53.82%,63.12% 55.81%,65.12% 57.31%,69.44% 59.14%,73.92% 60.96%,77.24% 63.46%,79.90% 66.78%,81.23% 72.26%,82.06% 77.91%,83.06% 83.55%,84.05% 90.20%,85.71% 96.35%,85.88% 100.00%);mask-image:linear-gradient(to bottom,#000 70%,#0009 86%,transparent 100%)}
-.portrait-vignette{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 70%,#050505 100%),radial-gradient(ellipse at 50% 47%,transparent 33%,#050505aa 92%);pointer-events:none}
+
+
+
+
 .portrait-label{position:absolute;bottom:7%;left:4%;font:10px var(--mono);letter-spacing:.13em;color:#d5aa8d;opacity:.9}
 .art-caption{padding:9px 5px 0;width:100%;max-width:600px;margin:auto}
 .highlights,.project-card,.focus-panel,.skill-category,.cert-card,.cert-showcase,.terminal-window,.contact-card,.timeline-item{
@@ -46,8 +46,19 @@ body{background:radial-gradient(ellipse at 85% 0%,rgba(131,85,59,.12),transparen
 .form-input{background:#080706a9;border-color:var(--line);border-radius:8px}.form-status.ok{color:var(--text)}
 .cert-showcase-frame{display:block;overflow:hidden;border:1px solid #d5aa8d44;background:#fff;border-radius:8px;transition:filter .2s,transform .2s}.cert-showcase-frame:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .cert-showcase-img{width:100%;height:auto;object-fit:contain}
-@media(max-width:680px){.hero-grid{grid-template-columns:1fr}.hero-art{margin-top:-8px}.portrait-frame{max-width:420px}.portrait-image{filter:grayscale(1) contrast(1.17) brightness(.93)}.hero h1{font-size:clamp(62px,16vw,104px)}.nav-links{background:rgba(15,13,12,.94);backdrop-filter:blur(18px);border-radius:12px}.timeline-item .card-inner{padding:20px}.art-caption{max-width:420px}.portrait-label{font-size:9px}.highlights,.project-card,.focus-panel,.skill-category,.cert-card,.cert-showcase,.terminal-window,.contact-card,.timeline-item{border-radius:12px}}
+@media(max-width:680px){.hero-grid{grid-template-columns:1fr}.hero-art{margin-top:-8px}.portrait-frame{max-width:420px}.hero h1{font-size:clamp(62px,16vw,104px)}.nav-links{background:rgba(15,13,12,.94);backdrop-filter:blur(18px);border-radius:12px}.timeline-item .card-inner{padding:20px}.art-caption{max-width:420px}.portrait-label{font-size:9px}.highlights,.project-card,.focus-panel,.skill-category,.cert-card,.cert-showcase,.terminal-window,.contact-card,.timeline-item{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.portrait-frame{transform:none;transition:none}}
-.portrait-rim{transform:scale(1.28);transform-origin:52% 56%}
-.portrait-vignette{background:linear-gradient(to bottom,transparent 67%,rgba(5,5,5,.25) 79%,#050505 99%),radial-gradient(ellipse at 52% 48%,transparent 34%,#050505a0 100%)}
-@media(max-width:680px){.portrait-rim{transform:scale(1.18)}}
+
+
+
+
+/* Whole original photograph, styled in the browser rather than edited. */
+.portrait-frame{aspect-ratio:1/1;max-width:565px;background:#0b0908;border:1px solid rgba(221,194,171,.16);box-shadow:0 24px 75px #0008,inset 0 1px 0 #fff1;border-radius:18px}
+.portrait-rim{position:absolute;inset:0;transform:none;filter:none}
+.portrait-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;clip-path:none;mask-image:none;filter:grayscale(1) sepia(.13) contrast(1.15) brightness(.79)}
+.portrait-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(5,5,5,.035) 0%,transparent 50%,rgba(5,5,5,.36) 100%),radial-gradient(ellipse at center,transparent 54%,rgba(5,5,5,.22) 100%)}
+.portrait-label{bottom:5%;left:4%;text-shadow:0 1px 6px #000;color:#f3ddca}
+.hero-grid{opacity:var(--hero-opacity,1);transform:translate3d(0,var(--hero-lift,0px),0);filter:blur(var(--hero-blur,0px))}
+.hero-grid:focus-within{opacity:1;filter:none;transform:none}
+@media(max-width:680px){.portrait-frame{max-width:420px}.portrait-image{filter:grayscale(1) sepia(.13) contrast(1.12) brightness(.84)}}
+@media(prefers-reduced-motion:reduce){.hero-grid{opacity:1!important;transform:none!important;filter:none!important}}
