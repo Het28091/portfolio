@@ -62,3 +62,33 @@ body{background:radial-gradient(ellipse at 85% 0%,rgba(131,85,59,.12),transparen
 .hero-grid:focus-within{opacity:1;filter:none;transform:none}
 @media(max-width:680px){.portrait-frame{max-width:420px}.portrait-image{filter:grayscale(1) sepia(.13) contrast(1.12) brightness(.84)}}
 @media(prefers-reduced-motion:reduce){.hero-grid{opacity:1!important;transform:none!important;filter:none!important}}
+
+
+/* Touch-first performance: retain the appearance without expensive moving blur. */
+@supports(overflow:clip){body{overflow-x:clip}}
+.motion-ready .reveal-active{animation-fill-mode:backwards}
+@media (hover:none),(pointer:coarse),(max-width:680px){
+ html{scroll-behavior:auto}
+ body{overscroll-behavior-y:auto}
+ .navbar,.nav-links,.highlights,.project-card,.focus-panel,.skill-category,.cert-card,.cert-showcase,.terminal-window,.contact-card,.timeline-item{
+  -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ .navbar{background:linear-gradient(140deg,#211e1bf5,#11100ff5);box-shadow:0 5px 16px #0007}
+ .nav-links{background:#151311f7;box-shadow:0 12px 25px #0005}
+ .highlights,.project-card,.focus-panel,.skill-category,.cert-card,.cert-showcase,.terminal-window,.contact-card,.timeline-item{box-shadow:inset 0 1px 0 #ffffff0c,0 5px 14px #0004}
+ .hero-grid{filter:none!important;transform:none!important;will-change:auto}
+ .portrait-frame{transform:none!important;transition:none;box-shadow:0 8px 24px #0005}
+ .hero-art:before{display:none}
+ .motion-ready .reveal-active{animation:mobileReveal .26s ease-out backwards}
+ @keyframes mobileReveal{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:none}}
+ .project-card:hover,.cert-card:hover,.btn-primary:hover,.cert-showcase-frame:hover{transform:none;box-shadow:none}
+ .project-card:hover .project-visual:after{transform:none}
+ .project-card,.cert-card,.btn,.project-visual:after,.cert-showcase-frame{transition:none}
+ .hamburger{min-width:44px;min-height:44px}
+ .filters button,.focus-tabs button,.project-details summary,.card-github-link,.nav-links a{min-height:44px;display:inline-flex;align-items:center}
+ .project-details summary{display:flex}
+ .nav-links li a{display:flex}
+ a,button,summary{touch-action:manipulation}
+ .form-input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.hero-grid{opacity:1!important}}
