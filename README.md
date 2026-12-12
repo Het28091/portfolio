@@ -1,28 +1,26 @@
 # Het Prajapati — Portfolio
 
-A responsive, static portfolio covering cybersecurity, software engineering, cloud infrastructure, projects, and certifications.
+Responsive, original static portfolio covering cybersecurity, systems, software engineering, projects and achievements.
 
 ## Run locally
-
 ```sh
 python3 -m http.server 3000
 ```
+Open http://localhost:3000. No production build or framework is required. Deploy the repository root with Vercel.
 
-Open http://localhost:3000. No production build or framework is required. Deploy the repository root with the existing Vercel configuration or any static host.
+## December 2026 update
+- Original cinematic red-black identity, lightweight SVG visual, scroll progress, reveal animation, motion toggle with reduced-motion support, interactive disciplines and project filters.
+- 11 project cards with native disclosures; the MIRAGE-X project is explicitly a proposed research design, not completed software. Existing certificates and earlier projects remain available.
+- CGPA 8.73; MITRE ATT&CK, OAuth and role-based access control; contact address updated to het.prajapati.mail@gmail.com.
+- Canonical production URL: https://het-prajapati-portfolio.vercel.app/
+- Static metadata, Open Graph/Twitter preview, ProfilePage and Person structured data, sitemap and permissive robots.txt. All content is server-readable HTML; filters do not remove content from source.
+- Security-related response headers in vercel.json.
 
-## Maintain
+## Contact delivery
+EmailJS loads on focus or submit; the contact form waits for the SDK and only shows acceptance after a successful provider response. If unavailable, the explicit mailto link preserves the form data; the form never claims inbox delivery.
+The template's **To Email** in the owner's EmailJS dashboard must be set to the new verified address or the `{{to_email}}` parameter, with Reply-To mapped to the visitor address. Confirm the actual receipt in the new mailbox, not just the provider response.
 
-- `index.html`: content, native project disclosures, certificate links, and contact form.
-- `style.css`: responsive layout, typography, print styles, and reduced-motion support.
-- `main.js`: mobile navigation, active-section indication, and the existing EmailJS integration.
-- Certificate files remain at their original paths.
+## Search Console
+Add the URL-prefix property https://het-prajapati-portfolio.vercel.app/ in Google Search Console. Verify ownership with the account-specific HTML meta tag or verification file; submit https://het-prajapati-portfolio.vercel.app/sitemap.xml and request indexing of the homepage via URL Inspection. Monitor indexing; indexing and ranking cannot be guaranteed by metadata.
 
-Content remains readable without JavaScript. Project details use native `details` elements. Certificates open directly without client-side PDF rendering. Google Fonts are optional; local font fallbacks are included. EmailJS loads on first form focus; unavailable delivery falls back to the visitor's mail client. EmailJS credentials are the existing public client configuration; delivery must be verified in the owner's EmailJS account.
-
-## October 2026 update
-
-Preserved existing project descriptions, qualifications, links, metrics, certificate assets, and contact configuration. Added resume-backed eInfochips experience, the in-progress Secaudit project, the Odoo × Gujarat Vidyapith finalist result, and software/security capabilities. CipherNest already represents the secure password manager, so it was not duplicated.
-
-The original website lists CGPA 8.71, while the supplied resumes list 8.73. The website value is preserved pending owner clarification. The original LinkedIn URL is also preserved. No portrait was supplied in the repository; the hero uses a CSS illustration rather than an invented photograph.
-
-Design references: the typography, spacing, and work-first presentation of [Dennis Snellenberg](https://dennissnellenberg.com/), and the distinctive personal identity of [Bruno Simon](https://bruno-simon.com/). This implementation is original and does not copy their assets or code.
+No portrait is assumed or fabricated. Project system maps are original conceptual illustrations, not screenshots.

@@ -1,70 +1,32 @@
 "use strict";
-const menu = document.getElementById('hamburger');
-const nav = document.getElementById('navLinks');
-function closeMenu() { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open navigation'); }
-menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; nav.classList.toggle('is-open', open); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); if (nav.contains(document.activeElement)) menu.focus(); } });
-const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { nav.querySelectorAll('a').forEach(a => { if (a.hash === '#' + entry.target.id) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); }); } }); }, { rootMargin: '-20% 0px -60% 0px' });
-document.querySelectorAll('main > section').forEach(s => observer.observe(s));
-let sdkRequested = false;
-document.getElementById('contactForm').addEventListener('focusin', () => {
- if (sdkRequested) return; sdkRequested = true;
- const script = document.createElement('script'); script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
- script.onload = () => window.emailjs.init({ publicKey: '42lSztGcz8oBeXs4m' }); document.head.appendChild(script);
-});
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const status = document.getElementById('formStatus');
-    const name = document.getElementById('fName').value.trim();
-    const mail = document.getElementById('fEmail').value.trim();
-    const subj = document.getElementById('fSubject').value.trim();
-    const msg = document.getElementById('fMsg').value.trim();
-
-    const btn = this.querySelector('button[type=submit]');
-
-    if (!name || !mail || !subj || !msg) {
-        status.textContent = 'All fields are required.';
-        status.className = 'form-status err';
-        return;
-    }
-
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    status.textContent = '';
-    status.className = 'form-status';
-
-    const useEmailJS = typeof emailjs !== 'undefined' && emailjs.send;
-    if (useEmailJS) {
-        emailjs.send('service_ybmu3rk', 'template_us1tvje', {
-            from_name: name,
-            from_email: mail,
-            subject: subj,
-            message: msg,
-            to_email: 'het2809@gmail.com',
-        }).then(() => {
-            status.textContent = 'Message sent successfully!';
-            status.className = 'form-status ok';
-            btn.textContent = 'Send Message';
-            btn.disabled = false;
-            this.reset();
-        }).catch((err) => {
-            console.error('EmailJS error:', err);
-            // Fallback to mailto
-            openMailto(name, mail, subj, msg);
-            btn.textContent = 'Send Message';
-            btn.disabled = false;
-        });
-    } else {
-        openMailto(name, mail, subj, msg);
-        btn.textContent = 'Send Message';
-        btn.disabled = false;
-    }
-
-    function openMailto(n, m, s, b) {
-        const href = `mailto:het2809@gmail.com?subject=${encodeURIComponent('[Portfolio] ' + s)}&body=${encodeURIComponent('From: ' + n + ' <' + m + '>\n\n' + b)}`;
-        window.open(href, '_blank');
-        status.textContent = 'Email client opened. If it did not open, email het2809@gmail.com directly.';
-        status.className = 'form-status ok';
-    }
+const menu=document.getElementById('hamburger'),nav=document.getElementById('navLinks');
+function closeMenu(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');}
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const inside=nav.contains(document.activeElement);closeMenu();if(inside)menu.focus();}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#navbar'))closeMenu();});
+const root=document.documentElement,motion=document.getElementById('motionToggle'),pref=matchMedia('(prefers-reduced-motion: reduce)');
+let motionOff=pref.matches;try{const stored=localStorage.getItem('portfolio-motion');if(stored!==null)motionOff=stored==='off'||pref.matches;}catch{}
+function updateMotion(){root.classList.toggle('motion-off',motionOff);root.classList.toggle('motion-ready',!motionOff);motion.setAttribute('aria-pressed',String(motionOff));motion.textContent=motionOff?'Motion · off':'Motion · on';}
+motion.hidden=false;updateMotion();motion.addEventListener('click',()=>{motionOff=!motionOff;try{localStorage.setItem('portfolio-motion',motionOff?'off':'on');}catch{}updateMotion();});
+pref.addEventListener('change',e=>{if(e.matches){motionOff=true;updateMotion();}});
+if('IntersectionObserver'in window){
+ const current=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}),{rootMargin:'-20% 0px -60% 0px'});
+ document.querySelectorAll('main > section[id]').forEach(s=>current.observe(s));
+ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){if(!motionOff)entry.target.classList.add('reveal-active');reveal.unobserve(entry.target);}}),{threshold:.08});
+ document.querySelectorAll('.section-title,.project-card,.skill-category,.timeline-item,.cert-card,.focus-panel').forEach(el=>reveal.observe(el));
+}
+const progress=document.querySelector('.scroll-progress');let scheduled=false;function scrollProgress(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const limit=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.min(1,limit>0?scrollY/limit:0)+')';scheduled=false;});}addEventListener('scroll',scrollProgress,{passive:true});addEventListener('resize',scrollProgress);scrollProgress();
+const art=document.querySelector('.hero-art');art.addEventListener('pointermove',e=>{if(motionOff||e.pointerType==='touch')return;const r=art.getBoundingClientRect();art.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*12+'px');art.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*12+'px');});art.addEventListener('pointerleave',()=>{art.style.setProperty('--mx','0px');art.style.setProperty('--my','0px');});
+const cards=[...document.querySelectorAll('.project-card')],filters=[...document.querySelectorAll('[data-filter]')];filters.forEach(button=>button.addEventListener('click',()=>{const category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;cards.forEach(card=>{card.hidden=category!=='all'&&!card.dataset.category.split(' ').includes(category);if(!card.hidden)count++;});document.getElementById('projectCount').textContent=count+' project'+(count===1?'':'s');}));
+const perspectives={security:['ASSESS → UNDERSTAND → HARDEN','Security through evidence.','Investigating vulnerabilities, analyzing telemetry and designing controls that are grounded in real findings.'],systems:['DESIGN → ISOLATE → OPERATE','Systems with stronger foundations.','Working with Linux, cloud infrastructure, segmentation and automation to build reliable, observable environments.'],software:['MODEL → BUILD → VERIFY','Software built with intention.','Bringing ideas into working applications through thoughtful engineering, secure APIs and testing.']};const focusButtons=[...document.querySelectorAll('[data-focus]')],focusContent=document.querySelector('.focus-content');focusButtons.forEach(button=>button.addEventListener('click',()=>{focusButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const [k,h,p]=perspectives[button.dataset.focus];focusContent.querySelector('.focus-kicker').textContent=k;focusContent.querySelector('h4').textContent=h;focusContent.querySelector('p').textContent=p;}));
+const form=document.getElementById('contactForm'),status=document.getElementById('formStatus'),recipient='het.prajapati.mail@gmail.com';let sdkPromise;
+function loadEmailJS(){if(window.emailjs?.send)return Promise.resolve(window.emailjs);if(sdkPromise)return sdkPromise;sdkPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';script.async=true;const timer=setTimeout(()=>{script.remove();reject(new Error('Mail library timeout'));},8000);script.onload=()=>{clearTimeout(timer);if(window.emailjs?.send){window.emailjs.init({publicKey:'42lSztGcz8oBeXs4m'});resolve(window.emailjs);}else reject(new Error('Mail library unavailable'));};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Mail library unavailable'));};document.head.appendChild(script);});sdkPromise.catch(()=>{sdkPromise=null;});return sdkPromise;}
+form.addEventListener('focusin',()=>{loadEmailJS().catch(()=>{});});
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button[type=submit]');const name=document.getElementById('fName').value.trim(),mail=document.getElementById('fEmail').value.trim(),subject=document.getElementById('fSubject').value.trim(),message=document.getElementById('fMsg').value.trim();
+ if(!name||!mail||!subject||!message||!form.checkValidity()){status.textContent='Please complete all fields correctly.';status.className='form-status err';return;}
+ btn.disabled=true;btn.textContent='Sending…';status.textContent='Attempting email delivery…';status.className='form-status';
+ try{const sdk=await loadEmailJS();const result=await sdk.send('service_ybmu3rk','template_us1tvje',{from_name:name,from_email:mail,reply_to:mail,subject,message,to_email:recipient});if(result.status!==200)throw new Error('Unexpected provider response');status.textContent='Your message was accepted by the email service. Thank you.';status.className='form-status ok';form.reset();}
+ catch{status.className='form-status err';status.textContent='Online delivery could not be confirmed. ';const a=document.createElement('a');a.textContent='Open your email app with this message';a.href='mailto:'+recipient+'?subject='+encodeURIComponent('[Portfolio] '+subject)+'&body='+encodeURIComponent('From: '+name+' <'+mail+'>\n\n'+message);status.append(a, ' or email '+recipient+' directly.');}
+ finally{btn.disabled=false;btn.textContent='Send Message';}
 });
